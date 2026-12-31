@@ -3,7 +3,7 @@
   'use strict';
 
   const S = Object.assign(
-    { name: 'SiapLink', headline: ['Plug in.', 'Siap.'], note: '', currency: 'RM', price: '', priceUnit: 'per month', freeMonths: 0, whatsapp: '', email: '', version: '1.7.0' },
+    { name: 'SiapLink', headline: ['Plug in.', 'Siap.'], note: '', currency: 'RM', price: '', priceUnit: 'per month', freeMonths: 0, whatsapp: '', email: '', version: '1.8.0' },
     window.SITE || {}
   );
 

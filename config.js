@@ -13,5 +13,5 @@ window.SITE = {
   whatsapp: '',                           // numbers only with country code, for example '60123456789'
   email: '',                              // for example 'sales@yourdomain.com'
 
-  version: '1.7.0',
+  version: '1.8.0',
 };
