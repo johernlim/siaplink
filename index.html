@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiapLink · Set up routers and switches without typing commands</title>
+<meta name="description" content="Plan a small site, plug in each router and switch, and let it set them up and print the handover papers. A Windows app for installers and IT technicians. Early access.">
+<meta name="theme-color" content="#090d19">
+<meta property="og:title" content="SiapLink · Plug in. Siap.">
+<meta property="og:description" content="Set up a small site's routers and switches without typing commands. Early access.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23ff6b2c'/%3E%3Cpath d='M8 9h16v10h-4v4h-8v-4H8z' fill='%23090d19'/%3E%3Ccircle cx='26' cy='6' r='4' fill='%232ee59d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32">
+    <rect x="1" y="1" width="30" height="30" rx="9" fill="#ff6b2c"/>
+    <path d="M7.5 9h17v11h-4v4h-9v-4h-4z" fill="#090d19"/>
+    <path d="M11 9v5M14.4 9v5M17.6 9v5M21 9v5" stroke="#ffc94a" stroke-width="1.6"/>
+    <circle class="mark-led" cx="26.5" cy="5.5" r="3.6" fill="#2ee59d" stroke="#090d19" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 20 20"><path d="M4 10h11M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="cross" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#problem">Skip to content</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><svg width="30" height="30" aria-hidden="true"><use href="#mark"/></svg><span data-name>SiapLink</span></a>
+  <nav class="nav-links" id="menu" aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#try">Live demo</a>
+    <a href="#safety">Safety</a>
+    <a href="#handover">Handover</a>
+    <a href="#devices">Devices</a>
+    <a href="#price">Price</a>
+  </nav>
+  <a class="btn btn-primary btn-small nav-cta" href="#contact" data-cta="nav">Get early access</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<main id="main">
+
+<!-- =============================== HERO =============================== -->
+<section class="hero dark" id="top">
+  <canvas class="hero-net" aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><i class="led"></i><span><span data-eyebrow>Early access</span> · For installers and IT technicians</span></p>
+      <h1 class="hero-title" aria-label="Plug in. Siap."><span class="h1-a" data-h1="0">Plug in.</span><span class="h1-b" data-h1="1">Siap.</span></h1>
+      <p class="lede">Say what the site needs. <strong data-name>SiapLink</strong> makes the plan, recognises each router and switch you plug in, sets it up and prints the handover papers, <em>without typing commands</em>.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary magnetic" href="#contact" data-cta="hero"><span>Get early access</span> <svg width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="btn btn-ghost magnetic" href="#try"><span class="play" aria-hidden="true"></span>Try the live demo</a>
+      </div>
+      <p class="hero-offer" id="heroOffer" hidden></p>
+      <ul class="hero-facts">
+        <li><b class="count" data-to="12">12</b> brands, set up in full or in part</li>
+        <li>Runs on your Windows laptop</li>
+        <li>No cloud account</li>
+      </ul>
+      <p class="hero-note"><span data-note>“Siap” is Malay for ready.</span> Version <span data-version>1.7.0</span>, tried on virtual devices so far.</p>
+    </div>
+
+    <div class="rig-stage" role="img" aria-label="Animation of a demo run: a router and a switch are plugged in, recognised and set up.">
+      <div class="rig" id="rig"></div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#problem" aria-label="Scroll down"><i></i></a>
+</section>
+
+<!-- =============================== BRAND STRIP =============================== -->
+<section class="strip dark" aria-label="Brands">
+  <div class="marquee" data-marquee>
+    <ul>
+      <li>MikroTik</li><li>Cisco</li><li>Huawei</li><li>TP-Link</li><li>Ruijie</li><li>H3C</li><li>HPE Aruba</li><li>Juniper</li><li>Fortinet</li><li>Arista</li><li>Allied Telesis</li><li>Peplink</li>
+    </ul>
+  </div>
+  <p class="strip-note">How far it goes differs by brand. <a href="#devices">See what is set up for each</a></p>
+</section>
+
+<!-- =============================== THE PROBLEM =============================== -->
+<section class="problem paper" id="problem" data-port>
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="kicker">The job today</p>
+      <h2>Site work shouldn’t be <span class="mark-under">typing work</span>.</h2>
+      <p><span class="wide-only">Drag the handle. On the left, the evening you know. On the right,</span><span class="narrow-only">First, the evening you know. Then</span> the same switch with <span data-name>SiapLink</span>.</p>
+    </header>
+
+    <div class="compare reveal" id="compare" style="--pos:55%">
+      <div class="pane pane-after" aria-hidden="true">
+        <div class="after-card">
+          <p class="ok-title"><svg width="20" height="20"><use href="#tick"/></svg>Correct device: this is SW1</p>
+          <p class="after-sub">MikroTik CRS326-24G-2S+</p>
+          <ul class="after-list">
+            <li><i style="--c:var(--blue)"></i>Ports 1 to 8: Office computers</li>
+            <li><i style="--c:var(--violet)"></i>Ports 9 to 22: Cameras</li>
+            <li><i style="--c:var(--orange)"></i>Port 24: cable to the router</li>
+            <li><i style="--c:#9aa1b4"></i>Spare ports switched off</li>
+          </ul>
+          <span class="after-btn">Set it up</span>
+        </div>
+      </div>
+      <div class="pane pane-before" aria-hidden="true">
+        <pre class="term" id="oldterm"></pre>
+      </div>
+      <div class="handle" aria-hidden="true"><span></span></div>
+      <input class="compare-range" type="range" min="4" max="96" value="55" aria-label="Compare typing by hand with SiapLink">
+    </div>
+
+    <div class="pains">
+      <article class="pain reveal" style="--d:0">
+        <div class="pain-ico ico-keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h3>The same commands, every site</h3>
+        <p>Say what the site needs once, or copy a finished shop and change the name and address range.</p>
+      </article>
+      <article class="pain reveal" style="--d:1">
+        <div class="pain-ico ico-lock" aria-hidden="true"><i></i></div>
+        <h3>One wrong port locks you out</h3>
+        <p>It will not shut, retag or move the link you are using right now.</p>
+      </article>
+      <article class="pain reveal" style="--d:2">
+        <div class="pain-ico ico-box" aria-hidden="true"><i></i><b>?</b></div>
+        <h3>The wrong box on the bench</h3>
+        <p>It reads brand and model, and stops at a wrong device, or one too many.</p>
+      </article>
+      <article class="pain reveal" style="--d:3">
+        <div class="pain-ico ico-clock" aria-hidden="true"><i></i><i></i></div>
+        <h3>Paperwork at 9 at night</h3>
+        <p>Report, as-built, rack card and labels come straight out of the plan.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== HOW IT WORKS =============================== -->
+<section class="how paper" id="how" data-port>
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="kicker">How it works</p>
+      <h2>Four steps. One screen at a time.</h2>
+    </header>
+
+    <div class="story">
+      <div class="story-steps">
+        <article class="step" data-step="0">
+          <span class="step-no">1</span>
+          <h3>Plan the site</h3>
+          <p>Pick a template, copy a finished site, or enter your own networks, internet type and admin password.</p>
+          <ul class="chips"><li>Small office</li><li>Guest Wi-Fi</li><li>CCTV</li><li>School lab</li></ul>
+          <p class="quiet">It warns you before you drive out: a provider box that is already a router, too few ports or no PoE, a port forward that puts a camera on the internet.</p>
+          <img class="step-shot" src="img/shot-plan.webp" alt="The plan screen with two warnings, a diagram and the network table" loading="lazy" width="1100" height="1638">
+        </article>
+        <article class="step" data-step="1">
+          <span class="step-no">2</span>
+          <h3>Plug in. It knows what it is</h3>
+          <p>It shows the console cable and COM port, recognises the device and backs it up where it can.</p>
+          <p class="quiet">Plug in the wrong one and it says so, and changes nothing.</p>
+          <img class="step-shot" src="img/shot-wrong.webp" alt="A red Wrong device message for a router plugged in where a switch is expected" loading="lazy" width="1000" height="408">
+        </article>
+        <article class="step" data-step="2">
+          <span class="step-no">3</span>
+          <h3>Read it, then press Set it up</h3>
+          <p>Every warning and every command is on screen before anything is sent.</p>
+          <p class="quiet">It asks you to confirm before writing to a device never tried on real hardware. Today that means every device.</p>
+          <img class="step-shot" src="img/shot-done.webp" alt="R1 is set up, with eight PASS results" loading="lazy" width="1100" height="1165">
+        </article>
+        <article class="step" data-step="3">
+          <span class="step-no">4</span>
+          <h3>Prove it, print it, get it signed</h3>
+          <p>Run four checks the customer can watch, then print the report and site papers.</p>
+          <p class="quiet">The customer report prints in English or Bahasa Malaysia.</p>
+          <img class="step-shot" src="img/shot-hand.webp" alt="The hand over screen with four checks and customer pages" loading="lazy" width="1100" height="1503">
+        </article>
+      </div>
+
+      <div class="story-screen" aria-hidden="true">
+        <div class="window">
+          <div class="window-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <ol class="window-steps"><li>Plan</li><li>Connect</li><li>Check</li><li>Hand over</li></ol>
+          </div>
+          <div class="window-body">
+            <div class="shot" data-shot="plan"><img src="img/shot-plan.webp" alt=""></div>
+            <div class="shot" data-shot="connect"><img src="img/shot-check.webp" alt=""></div>
+            <div class="shot" data-shot="wrong"><div class="wrong-wrap"><img src="img/shot-wrong.webp" alt=""></div></div>
+            <div class="shot" data-shot="apply"><img src="img/shot-check.webp" alt=""></div>
+            <div class="shot" data-shot="done"><img src="img/shot-done.webp" alt=""></div>
+            <div class="shot" data-shot="hand"><img src="img/shot-hand.webp" alt=""></div>
+            <span class="tag" id="storyTag">Demo run with virtual devices</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== LIVE DEMO =============================== -->
+<section class="try dark" id="try" data-port>
+  <div class="wrap wrap-wide">
+    <header class="head reveal">
+      <p class="kicker">Live demo</p>
+      <h2>Go on. Plug something in.</h2>
+      <p>A replay of real output from <span data-name>SiapLink</span>’s virtual devices. Nothing here touches your network.</p>
+    </header>
+
+    <div class="demo reveal" id="demo">
+      <div class="demo-side">
+        <p class="demo-label"><b>1</b>Pick a template</p>
+        <div class="templates" id="demoTemplates" role="group" aria-label="Template"></div>
+        <p class="template-about" id="demoAbout"></p>
+        <p class="demo-label"><b>2</b>Plug in a device</p>
+        <div class="shelf" id="demoShelf" role="group" aria-label="Virtual devices"></div>
+        <button type="button" class="link-btn" id="demoReset">Start over</button>
+      </div>
+
+      <div class="demo-map">
+        <p class="demo-map-title">Your plan</p>
+        <div class="topo" id="demoTopo"></div>
+        <ul class="subnets" id="demoSubnets"></ul>
+        <ul class="warnings" id="demoWarnings"></ul>
+      </div>
+
+      <div class="demo-screen">
+        <div class="window-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="bar-title"><span data-name>SiapLink</span> · <span id="demoStage">Connect</span></span>
+        </div>
+        <div class="demo-view" id="demoView" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== SAFETY =============================== -->
+<section class="safety paper" id="safety" data-port>
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="kicker">Safety</p>
+      <h2>It stops before you do something you’d regret.</h2>
+    </header>
+
+    <div class="bento">
+      <article class="tile tile-wide reveal">
+        <h3>Wrong or extra device? It says so.</h3>
+        <p>Nothing on that device is changed.</p>
+        <figure class="shot-frame zoomable" data-full="img/shot-wrong.webp" tabindex="0" role="button" aria-label="Enlarge the wrong device screen">
+          <img src="img/shot-wrong.webp" alt="A red Wrong device message" loading="lazy" width="1000" height="408">
+        </figure>
+      </article>
+
+      <article class="tile tile-tall reveal" id="undo">
+        <h3>If a setup goes wrong</h3>
+        <p>You are told which of these applies before you start.</p>
+        <div class="undo-tabs" role="tablist" aria-label="Brand">
+          <button type="button" role="tab" aria-selected="true" data-undo="mikrotik">MikroTik</button>
+          <button type="button" role="tab" aria-selected="false" data-undo="cisco">Cisco</button>
+          <button type="button" role="tab" aria-selected="false" data-undo="timer">Juniper · Aruba · Arista</button>
+          <button type="button" role="tab" aria-selected="false" data-undo="power">Huawei · H3C · Ruijie · TP-Link · Allied</button>
+          <button type="button" role="tab" aria-selected="false" data-undo="none">Fortinet</button>
+        </div>
+        <div class="dial">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <circle class="dial-track" cx="80" cy="80" r="68"/>
+            <circle class="dial-fill" cx="80" cy="80" r="68"/>
+          </svg>
+          <div class="dial-text"><strong id="dialBig">11:00</strong><span id="dialSmall">until it reverts</span></div>
+        </div>
+        <p class="undo-say" id="undoSay">Puts the old settings back by itself about 10 to 11 minutes after the start, and restarts.</p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="art art-backup" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3>Backup first</h3>
+        <p>Old settings are saved before writing, with restore where the brand allows.</p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="art art-cable" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
+        <h3>Cable came out?</h3>
+        <p>Reconnect and continue after the cable or laptop drops.</p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="art art-mask" aria-hidden="true"><span>password=</span><span class="mask">••••••••</span></div>
+        <h3>Passwords stay hidden</h3>
+        <p>The console log kept for each customer hides them.</p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="art art-shield" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 6l22 8v16c0 14-9 23-22 28C19 53 10 44 10 30V14z"/><path class="chk" d="M22 32l7 7 14-15"/></svg></div>
+        <h3>Known holes, flagged</h3>
+        <p>Warns about old RouterOS with known security holes, and turns off Cisco Smart Install.</p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="art art-loop" aria-hidden="true"><i></i></div>
+        <h3>Loops and rogue DHCP</h3>
+        <p>Loop protection, rogue DHCP server blocking and unused services off, where the brand allows.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== SEPARATION =============================== -->
+<section class="separate dark" id="separate" data-port>
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="kicker">Guest and camera networks</p>
+      <h2>Guests and cameras stay in their lane.</h2>
+      <p>The firewall rules are written for you. Then you run four checks in front of the customer.</p>
+    </header>
+
+    <div class="flow reveal">
+      <div class="flow-map" id="flowMap"></div>
+      <div class="flow-side">
+        <ul class="flow-list" id="flowList"></ul>
+        <p class="fine">A pass needs real traffic from that network. Camera watch-only rules are written on MikroTik and Cisco; details differ by brand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== HANDOVER =============================== -->
+<section class="handover paper" id="handover" data-port>
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="kicker">Handover</p>
+      <h2>Walk out with it <span class="mark-under">signed</span>.</h2>
+      <p>A one-page summary first, then test results and signature lines. Click any page to read it.</p>
+    </header>
+
+    <div class="fan" id="fan">
+      <figure class="doc zoomable" tabindex="0" role="button" data-full="img/doc-rack.webp" aria-label="Open the rack card"><img src="img/doc-rack.webp" alt="Rack card page" loading="lazy" width="900" height="1273"><figcaption>Rack card</figcaption></figure>
+      <figure class="doc zoomable" tabindex="0" role="button" data-full="img/doc-cheat.webp" aria-label="Open the console cheat sheet"><img src="img/doc-cheat.webp" alt="Console cheat sheet for a MikroTik hEX" loading="lazy" width="900" height="1273"><figcaption>Cheat sheet</figcaption></figure>
+      <figure class="doc zoomable" tabindex="0" role="button" data-full="img/doc-asbuilt.webp" aria-label="Open the as-built page"><img src="img/doc-asbuilt.webp" alt="One page as-built drawing as tables" loading="lazy" width="900" height="1273"><figcaption>As-built</figcaption></figure>
+      <figure class="doc zoomable" tabindex="0" role="button" data-full="img/doc-report.webp" aria-label="Open the customer report"><img src="img/doc-report.webp" alt="Customer network report with summary and signature lines" loading="lazy" width="900" height="1273"><figcaption>Customer report</figcaption></figure>
+      <figure class="doc zoomable" tabindex="0" role="button" data-full="img/doc-malay.webp" aria-label="Open the Bahasa Malaysia report"><img src="img/doc-malay.webp" alt="The same report in Bahasa Malaysia" loading="lazy" width="900" height="1273"><figcaption>Bahasa Malaysia</figcaption></figure>
+      <figure class="doc zoomable" tabindex="0" role="button" data-full="img/doc-cctv.webp" aria-label="Open the CCTV handover page"><img src="img/doc-cctv.webp" alt="CCTV handover page" loading="lazy" width="900" height="1273"><figcaption>CCTV page</figcaption></figure>
+    </div>
+
+    <ul class="papers reveal">
+      <li>Cable labels</li><li>Wall-socket stickers</li><li>Wi-Fi sheet with QR codes</li><li>What to take along</li><li>Cable test per port</li><li>One folder per customer</li>
+    </ul>
+    <p class="fine center">Pages shown are from a demo run. The Malay wording still needs checking by a native speaker.</p>
+  </div>
+</section>
+
+<!-- =============================== NETWORK MAP =============================== -->
+<section class="map dark" id="map" data-port>
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="kicker">Network map</p>
+      <h2>See the whole site as a network topology.</h2>
+      <p>Router, switches, ports and every device found, drawn the way they connect, with totals. It reads your routers and switches without changing them, or pings a private range after you confirm you may.</p>
+    </header>
+    <div class="netmap-card reveal">
+      <div class="netmap-bar">
+        <p class="found"><b id="mapCount">0</b><span>devices found</span></p>
+        <div class="netmap-legend" id="netmapLegend" role="group" aria-label="Highlight a network"></div>
+        <button type="button" class="netmap-again" id="netmapAgain">Scan again</button>
+      </div>
+      <div class="netmap" id="netmap"></div>
+      <p class="netmap-info" id="netmapInfo" aria-live="polite">Point at or tap a device to trace its way to the internet.</p>
+    </div>
+    <p class="fine center reveal">Example with made-up devices. A scan can miss devices, and the screen says which cases apply.</p>
+  </div>
+</section>
+
+<!-- =============================== DEVICES =============================== -->
+<section class="devices paper" id="devices" data-port>
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="kicker">Devices</p>
+      <h2>Twelve brands. Straight answers about each.</h2>
+    </header>
+    <div class="filters reveal" role="group" aria-label="Filter brands">
+      <button type="button" class="on" data-filter="all">All</button>
+      <button type="button" data-filter="3">Sets up</button>
+      <button type="button" data-filter="2">Sets up partly</button>
+      <button type="button" data-filter="1">Internet settings only</button>
+    </div>
+    <ul class="brand-grid" id="brandGrid"></ul>
+    <p class="fine center reveal">Any other brand: it lists the values for you to type. Only MikroTik has been tried on the maker’s real software (in virtual machines); the rest on imitation devices. No physical device has been tried yet.</p>
+  </div>
+</section>
+
+<!-- =============================== WHERE IT STANDS =============================== -->
+<section class="proof dark" id="proof" data-port>
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="kicker">Where it stands</p>
+      <h2>Early, and honest about it.</h2>
+      <p>You should know what has been proven before you plug it into a customer’s network.</p>
+    </header>
+
+    <dl class="stats reveal">
+      <div><dt>automated tests passing</dt><dd><b class="count" data-to="541">541</b></dd></div>
+      <div><dt>checks passed on the unpacked package</dt><dd><b class="count" data-to="40">40</b><small>/40</small></dd></div>
+      <div><dt>ready-made site templates</dt><dd><b class="count" data-to="4">4</b></dd></div>
+      <div><dt>devices tried on physical hardware</dt><dd><b>0</b><small>so far</small></dd></div>
+    </dl>
+
+    <ol class="timeline" id="timeline">
+      <li class="done"><i></i><h3>Built</h3><p>Version <span data-version>1.7.0</span>, with planning, setup, checks and handover.</p></li>
+      <li class="done"><i></i><h3>Real RouterOS, virtual</h3><p>Setup, self-undo, network map, IPv6 and a second internet line on MikroTik’s own software.</p></li>
+      <li class="done"><i></i><h3>Other brands, imitated</h3><p>Tried against stand-in devices that answer as the makers’ documents show.</p></li>
+      <li class="next"><i></i><h3>Next: physical hardware</h3><p>Start with a spare device and press Check this device, which changes nothing.</p></li>
+    </ol>
+    <p class="center reveal" data-needs-contact><a class="btn btn-primary magnetic" href="#contact">Have a spare router? Be one of the first</a></p>
+  </div>
+</section>
+
+<!-- =============================== PRICE =============================== -->
+<section class="price paper" id="price" data-port>
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="kicker">Price</p>
+      <h2 id="priceTitle">One app for the whole job.</h2>
+    </header>
+
+    <div class="price-card reveal spot">
+      <div class="price-main">
+        <p class="promo" data-promo><i class="led"></i>Promotion now on</p>
+        <p class="price-name"><span data-name>SiapLink</span> for installers</p>
+        <p class="price-value" id="priceValue"><span class="placeholder">RM&nbsp;___</span></p>
+        <p class="price-unit" id="priceUnit"><span class="placeholder small">your monthly price goes here</span></p>
+        <p class="free-month" data-promo><strong id="freeBig">1 month free</strong><span>to try it first</span></p>
+        <a class="btn btn-primary magnetic" href="#contact" data-cta="price">Get early access</a>
+        <p class="price-soon" data-no-contact hidden>Sign-ups open soon.</p>
+      </div>
+      <div class="price-lists">
+        <div>
+          <h3>In the box</h3>
+          <ul class="ticks">
+            <li>Site planning with templates and clash checks</li>
+            <li>Setup for the brands listed above</li>
+            <li>Backup first, restore where the brand allows</li>
+            <li>Network map</li>
+            <li>Customer report and site papers</li>
+            <li>Practice mode with virtual devices</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Not included</h3>
+          <ul class="crosses">
+            <li>Firmware upgrades, on purpose: a failed one can brick a device</li>
+            <li>Installing server operating systems</li>
+            <li>Setting up access points (you get a Wi-Fi sheet)</li>
+            <li>A phone app or a cloud account</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== FAQ =============================== -->
+<section class="faq paper" id="faq" data-port>
+  <div class="wrap wrap-narrow">
+    <header class="head reveal">
+      <p class="kicker">Questions</p>
+      <h2>Before you ask.</h2>
+    </header>
+    <div class="qa">
+      <details class="reveal" id="faqCost" hidden><summary>What does it cost?</summary><div><p></p></div></details>
+      <details class="reveal"><summary>How does it connect to a device?</summary><div><p>Use a console cable for a full setup or a restore. Over a network cable it will not do either, or change the port your laptop is on. MikroTik routers with no console port use a setup file instead.</p></div></details>
+      <details class="reveal"><summary>Will it work on my device?</summary><div><p>Check the <a href="#devices">device list</a>. Nothing has been tried on physical hardware yet, so start with a spare and press <em>Check this device</em> first. It only reads.</p></div></details>
+      <details class="reveal"><summary>What if something goes wrong half way?</summary><div><p>It depends on the brand: some put the old settings back by themselves, some need switching off and on, and Fortinet has no undo. <a href="#safety">See the list</a>. You are told before you start.</p></div></details>
+      <details class="reveal"><summary>Does it upgrade firmware?</summary><div><p>No, on purpose. A failed upgrade can leave a device unusable. It does warn about old RouterOS with known security holes so you can update it yourself.</p></div></details>
+      <details class="reveal"><summary>What happens to passwords?</summary><div><p>They are hidden in the console log and left off the customer report. Setup files do hold passwords, so turn on disk encryption on your laptop.</p></div></details>
+      <details class="reveal"><summary>Does it handle IPv6?</summary><div><p>It is off unless you turn it on. It is set up automatically on MikroTik, Cisco and FortiGate routers, with a firewall. For other routers it lists what to type.</p></div></details>
+      <details class="reveal"><summary>Which Malaysian internet lines are built in?</summary><div><p>Unifi, Maxis, TIME and CelcomDigi settings are in one list with VLAN, MTU, IPv6 and the date each was last checked. They have not been tried against a real provider line yet.</p></div></details>
+      <details class="reveal"><summary>Do I need an internet connection or an account?</summary><div><p>There is no cloud account. It runs on your Windows laptop and opens in your web browser.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== CONTACT =============================== -->
+<section class="contact dark" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-copy reveal">
+      <p class="kicker">Early access</p>
+      <h2>Ready when you are. <span class="serif">Siap?</span></h2>
+      <p id="contactLead">Tell us what you set up and which devices you carry. The first testers help decide what gets proven next.</p>
+      <div class="socket" id="socket" aria-hidden="true">
+        <div class="socket-face"><span class="pins"></span></div>
+        <span class="socket-led a"></span><span class="socket-led b"></span>
+      </div>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm" novalidate>
+      <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+      <label>Business<input type="text" name="business" autocomplete="organization" placeholder="optional"></label>
+      <fieldset>
+        <legend>Devices you work with</legend>
+        <div class="pick" id="pick"></div>
+      </fieldset>
+      <label>Anything else<textarea name="message" rows="3" placeholder="for example: I set up CCTV for shops"></textarea></label>
+      <div class="cta-row">
+        <button type="submit" class="btn btn-primary" data-send="whatsapp">Send on WhatsApp</button>
+        <button type="submit" class="btn btn-ghost" data-send="email">Send by email</button>
+      </div>
+      <p class="form-status" id="formStatus" role="status"></p>
+    </form>
+
+    <div class="contact-form soon reveal" id="soon" hidden>
+      <p class="soon-badge"><i class="led"></i>Sign-ups open soon</p>
+      <h3 id="soonTitle">Not taking sign-ups just yet.</h3>
+      <p>Until then, plug a virtual router into the live demo and see how a site goes from plan to handover.</p>
+      <a class="btn btn-primary magnetic" href="#try">Try the live demo</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer dark">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="30" height="30" aria-hidden="true"><use href="#mark"/></svg><span data-name>SiapLink</span></a>
+    <p>A Windows app that sets up routers and switches. Version <span data-version>1.7.0</span>, early access.</p>
+    <p class="fine">Brand names are trademarks of their owners. <span data-name>SiapLink</span> is not affiliated with or endorsed by any device maker.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Page preview">
+  <button type="button" class="lightbox-close" aria-label="Close"><svg width="22" height="22"><use href="#cross"/></svg></button>
+  <img alt="">
+</div>
+
+<script src="config.js"></script>
+<script src="js/demo-data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/story.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/sections.js"></script>
+<script src="js/netmap.js"></script>
+</body>
+</html>
